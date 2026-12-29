@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     globals: true,
+    // Permite que arquivos .js carreguem arquivos .ts durante a migracao.
+    execArgv: ['--import', 'tsx'],
     // Os testes compartilham o mesmo banco, entao rodam um arquivo por vez.
     fileParallelism: false,
     env: {

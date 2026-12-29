@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    // Saida e ambiente
+    "target": "es2024",
+    "lib": ["es2024"],
+    "module": "nodenext",
+    "types": ["node"],
+    "rootDir": ".",
+    "outDir": "dist",
+    "sourceMap": true,
+
+    // Tipagem forte
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    // Temporario: permite JavaScript durante a migracao
+    "allowJs": true,
+    "checkJs": false,
+
+    "skipLibCheck": true
+  },
+  "include": ["index.*", "src/**/*"]
+}
