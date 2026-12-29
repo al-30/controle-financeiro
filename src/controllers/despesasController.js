@@ -1,6 +1,6 @@
-const buscaPorParametro = require('../services/despesas/buscaPorParametro.service.js');
-const cadastrarDespesa = require('../services/despesas/cadastrarDespesa.service.js');
-const deletarTodasDespesas = require('../services/despesas/deletarTodasDespesas.service.js');
+const { buscarDespesas } = require('../services/despesas/buscarDespesas.service.js');
+const { cadastrarDespesa } = require('../services/despesas/cadastrarDespesa.service.js');
+const { removerTodasDespesas } = require('../services/despesas/removerTodasDespesas.service.js');
 const { criarParametrosBusca } = require('../util/criarParametrosBusca.js');
 const { isDataBr } = require('../util/isDataBr.js');
 
@@ -25,7 +25,7 @@ const despesasControllers = {
   getDespesas: async (req, res) => {
     try {
       const parametros = criarParametrosBusca(req.body ?? {});
-      const response = await buscaPorParametro(parametros);
+      const response = await buscarDespesas(parametros);
       return res.status(200).json(response);
     } catch (error) {
       return res
@@ -36,7 +36,7 @@ const despesasControllers = {
 
   deleteAll: async (req, res) => {
     try {
-      const response = await deletarTodasDespesas();
+      const response = await removerTodasDespesas();
       return res.status(200).send('Arquivos deletados com sucesso');
     } catch (error) {
       return res

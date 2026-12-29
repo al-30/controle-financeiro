@@ -1,9 +1,9 @@
 const { default: mongoose } = require('mongoose');
 const connectDB = require('../src/db/connectDB');
 require('dotenv').config();
-const buscaPorParametro = require('../src/services/despesas/buscaPorParametro.service');
-const cadastrarDespesa = require('../src/services/despesas/cadastrarDespesa.service');
-const deletarTodasDespesas = require('../src/services/despesas/deletarTodasDespesas.service');
+const { buscarDespesas } = require('../src/services/despesas/buscarDespesas.service');
+const { cadastrarDespesa } = require('../src/services/despesas/cadastrarDespesa.service');
+const { removerTodasDespesas } = require('../src/services/despesas/removerTodasDespesas.service');
 
 describe('verifica se das despesas estao chegando ordenadas ', () => {
   beforeAll(async () => {
@@ -32,11 +32,11 @@ describe('verifica se das despesas estao chegando ordenadas ', () => {
     await cadastrarDespesa(item2, 10);
   });
   afterAll(async () => {
-    await deletarTodasDespesas();
+    await removerTodasDespesas();
     await mongoose.disconnect();
   });
   test('Ordenadas por vencimento', async () => {
-    const response = await buscaPorParametro({ situacao: 'Pendente' });
+    const response = await buscarDespesas({ situacao: 'Pendente' });
     const ordenadoPeloDB = response.map((item) => item.vencimento);
     const exemploOrdenado = response.map((item) => item.vencimento).sort((a, b) => a - b);
     expect(ordenadoPeloDB).toEqual(exemploOrdenado);

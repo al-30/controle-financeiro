@@ -2,7 +2,7 @@ require('dotenv').config();
 const { default: mongoose } = require('mongoose');
 const main = require('../src/db/connectDB.js');
 const { DespesaModel } = require('../src/model/despesa.model');
-const cadastrarDespesa = require('../src/services/despesas/cadastrarDespesa.service.js');
+const { cadastrarDespesa } = require('../src/services/despesas/cadastrarDespesa.service.js');
 const deletaPorParcialIdComum = require('../src/services/despesas/deletaPorParcialIdComum.service.js');
 
 describe('Crud', () => {

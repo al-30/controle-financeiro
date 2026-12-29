@@ -3,8 +3,8 @@ require('dotenv').config();
 const { default: mongoose } = require('mongoose');
 const main = require('../src/db/connectDB.js');
 const { DespesaModel } = require('../src/model/despesa.model');
-const cadastrarDespesa = require('../src/services/despesas/cadastrarDespesa.service.js');
-const buscaPorParametro = require('../src/services/despesas/buscaPorParametro.service.js');
+const { cadastrarDespesa } = require('../src/services/despesas/cadastrarDespesa.service.js');
+const { buscarDespesas } = require('../src/services/despesas/buscarDespesas.service.js');
 
 describe('Cria e deleta despesas', () => {
   const idComum = 'test08';
@@ -37,7 +37,7 @@ describe('Cria e deleta despesas', () => {
   });
 
   test('Listar despesas, parametro idComumParcelas: idComum', async () => {
-    const resp = await buscaPorParametro({ idComumParcelas: idComum });
+    const resp = await buscarDespesas({ idComumParcelas: idComum });
 
     expect(resp.length).toBeGreaterThan(0);
   });
