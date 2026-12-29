@@ -1,5 +1,4 @@
 const Despesa = require('../../model/Despesas');
-const { AppError } = require('../../errors/appErrors');
 const criaParcelas = require('./criaParcelas.service');
 
 async function cadastrarDespesa(body, idComumParcelas = '') {

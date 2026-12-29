@@ -4,7 +4,7 @@ const buscaPorParametro = require('../src/services/despesas/buscaPorParametro.se
 const cadastrarDespesa = require('../src/services/despesas/cadastrarDespesa.service');
 const deletarTodasDespesas = require('../src/services/despesas/deletarTodasDespesas.service');
 const { default: mongoose } = require('mongoose');
-const parametrosParaBusca = require('../src/util/criaParametrosBusca');
+const { criarParametrosBusca } = require('../src/util/criarParametrosBusca');
 
 const item1 = {
   nomeProduto: 'Celular',
@@ -69,14 +69,14 @@ describe('filtra despesas por responsaveis', () => {
   });
 
   test('Verifica se o responsavel é Nala', async () => {
-    const parametros = parametrosParaBusca({ responsavel: 'Nala' });
+    const parametros = criarParametrosBusca({ responsavel: 'Nala' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
     expect(response.every((item) => item.responsavel === 'Nala')).toBe(true);
   });
   test('Verifica se o reponsavel é Alfredo OU Nala', async () => {
-    const parametros = parametrosParaBusca({ responsavel: 'Alfredo,Nala' });
+    const parametros = criarParametrosBusca({ responsavel: 'Alfredo,Nala' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
@@ -96,7 +96,7 @@ describe('filtra despesas por Vencimento', () => {
     await mongoose.disconnect();
   });
   test('busca por vencimento maior ou igual a 03/01/2023', async () => {
-    const parametros = parametrosParaBusca({ datainicio: '2023-01-03' });
+    const parametros = criarParametrosBusca({ datainicio: '2023-01-03' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
@@ -104,7 +104,7 @@ describe('filtra despesas por Vencimento', () => {
   });
 
   test('busca por vencimento maior ou igual a 03/01/2023 e menor ou igual a 03/01/2024', async () => {
-    const parametros = parametrosParaBusca({ datainicio: '2023-01-03', dataFim: '2024-01-03' });
+    const parametros = criarParametrosBusca({ datainicio: '2023-01-03', dataFim: '2024-01-03' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
@@ -123,14 +123,14 @@ describe('Filtra despesas por situacao', () => {
     await mongoose.disconnect();
   });
   test('Filtra desepesa por situacao pendente', async () => {
-    const parametros = parametrosParaBusca({ situacao: 'Pendente' });
+    const parametros = criarParametrosBusca({ situacao: 'Pendente' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
     expect(response.every((item) => item.situacao === 'Pendente')).toBe(true);
   });
   test('filtra despesa por situacao atrasada OU pendente.', async () => {
-    const parametros = parametrosParaBusca({ situacao: 'Atrasada,Pendente' });
+    const parametros = criarParametrosBusca({ situacao: 'Atrasada,Pendente' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
@@ -150,13 +150,13 @@ describe('filtra despesas por idComumParcelas', () => {
     await mongoose.disconnect();
   });
   test('Filtra despesas por idComumParcelas igual a "1"', async () => {
-    const parametros = parametrosParaBusca({ idComumParcelas: '1' });
+    const parametros = criarParametrosBusca({ idComumParcelas: '1' });
     const response = await buscaPorParametro(parametros);
     expect(response.length).toBeGreaterThan(0);
     expect(response.every((item) => item.idComumParcelas === '1')).toBe(true);
   });
   test('Filtra despesas por idComumParcelas igual a "2"', async () => {
-    const parametros = parametrosParaBusca({ idComumParcelas: '2' });
+    const parametros = criarParametrosBusca({ idComumParcelas: '2' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
@@ -176,14 +176,14 @@ describe('filtra despesas por categoria', () => {
     await mongoose.disconnect();
   });
   test('Filtra despesas por categoria igual a eletronicos', async () => {
-    const parametros = parametrosParaBusca({ categoria: 'eletronicos' });
+    const parametros = criarParametrosBusca({ categoria: 'eletronicos' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);
     expect(response.every((item) => item.categoria === 'eletronicos')).toBe(true);
   });
   test('Filtra despesas por categoria igual a Pet', async () => {
-    const parametros = parametrosParaBusca({ categoria: 'Pet' });
+    const parametros = criarParametrosBusca({ categoria: 'Pet' });
     const response = await buscaPorParametro(parametros);
 
     expect(response.length).toBeGreaterThan(0);

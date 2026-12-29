@@ -1,13 +1,13 @@
 const buscaPorParametro = require('../services/despesas/buscaPorParametro.service.js');
 const cadastrarDespesa = require('../services/despesas/cadastrarDespesa.service.js');
 const deletarTodasDespesas = require('../services/despesas/deletarTodasDespesas.service.js');
-const parametrosParaBusca = require('../util/criaParametrosBusca.js');
-const isValidDiaMesAno = require('../util/isValidDiaMesAno.js');
+const { criarParametrosBusca } = require('../util/criarParametrosBusca.js');
+const { isDataBr } = require('../util/isDataBr.js');
 
 const despesasControllers = {
   create: async (req, res) => {
     try {
-      if (!isValidDiaMesAno(req.body.vencimento)) {
+      if (!isDataBr(req.body.vencimento)) {
         return res
           .status(400)
           .send('Data inválida. Insira data no formato "dd/mm/aaaa"');
@@ -24,7 +24,7 @@ const despesasControllers = {
 
   getDespesas: async (req, res) => {
     try {
-      const parametros = parametrosParaBusca(req.body ?? {});
+      const parametros = criarParametrosBusca(req.body ?? {});
       const response = await buscaPorParametro(parametros);
       return res.status(200).json(response);
     } catch (error) {
