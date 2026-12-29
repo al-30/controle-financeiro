@@ -1,6 +1,6 @@
-const Despesa = require('../../model/Despesas');
+const { DespesaModel } = require('../../model/despesa.model');
 
 const buscaPorParametro = async (parametro) => {
-  return await Despesa.find(parametro).sort('vencimento');
+  return await DespesaModel.find(parametro).sort('vencimento');
 };
 module.exports = buscaPorParametro;

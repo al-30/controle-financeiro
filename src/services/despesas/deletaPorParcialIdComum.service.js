@@ -1,7 +1,7 @@
-const Despesa = require('../../model/Despesas');
+const { DespesaModel } = require('../../model/despesa.model');
 
 const deletaPorParcialIdComum = async (idComum) => {
-  return await Despesa.deleteMany({ idComumParcelas: new RegExp(idComum, 'i') });
+  return await DespesaModel.deleteMany({ idComumParcelas: new RegExp(idComum, 'i') });
 };
 
 module.exports = deletaPorParcialIdComum;

@@ -1,7 +1,7 @@
 require('dotenv').config();
 const { default: mongoose } = require('mongoose');
 const main = require('../src/db/connectDB.js');
-const Despesa = require('../src/model/Despesas.js');
+const { DespesaModel } = require('../src/model/despesa.model');
 const cadastrarDespesa = require('../src/services/despesas/cadastrarDespesa.service.js');
 const deletaPorParcialIdComum = require('../src/services/despesas/deletaPorParcialIdComum.service.js');
 
@@ -59,9 +59,9 @@ describe('Crud', () => {
       situacao: 'Finalizada',
     };
     const resp = await cadastrarDespesa(despesa, 'test01');
-    const atrasada = await Despesa.find({ nomeProduto: 'Notebook teste', situacao: 'Atrasada', idComumParcelas: 'test01' });
-    const finalizada = await Despesa.find({ nomeProduto: 'Notebook teste', situacao: 'Finalizada', idComumParcelas: 'test01' });
-    const pendente = await Despesa.find({ nomeProduto: 'Notebook teste', situacao: 'Pendente', idComumParcelas: 'test01' });
+    const atrasada = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Atrasada', idComumParcelas: 'test01' });
+    const finalizada = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Finalizada', idComumParcelas: 'test01' });
+    const pendente = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Pendente', idComumParcelas: 'test01' });
 
     expect(atrasada.length).toBe(1);
     expect(finalizada.length).toBe(2);

@@ -1,6 +1,6 @@
-const Despesa = require('../../model/Despesas');
+const { DespesaModel } = require('../../model/despesa.model');
 
 const deletarTodasDespesas = async () => {
-  return await Despesa.deleteMany({});
+  return await DespesaModel.deleteMany({});
 };
 module.exports = deletarTodasDespesas;

@@ -2,7 +2,7 @@ require('dotenv').config();
 
 const { default: mongoose } = require('mongoose');
 const main = require('../src/db/connectDB.js');
-const Despesa = require('../src/model/Despesas.js');
+const { DespesaModel } = require('../src/model/despesa.model');
 const cadastrarDespesa = require('../src/services/despesas/cadastrarDespesa.service.js');
 const buscaPorParametro = require('../src/services/despesas/buscaPorParametro.service.js');
 
@@ -13,11 +13,11 @@ describe('Cria e deleta despesas', () => {
   });
 
   afterAll(async () => {
-    await Despesa.deleteMany({ idComumParcelas: idComum });
+    await DespesaModel.deleteMany({ idComumParcelas: idComum });
     await mongoose.disconnect();
   });
   test('Listar parcela com idComum: test08', async () => {
-    const resp = await Despesa.find({ idComumParcelas: idComum });
+    const resp = await DespesaModel.find({ idComumParcelas: idComum });
     expect(resp.length).toBeLessThanOrEqual(0);
   });
   test('Criar despesa Pendentes', async () => {
