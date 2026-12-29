@@ -4,13 +4,13 @@ const express = require('express');
 const app = express();
 
 const connectdb = require('./src/db/connectDB.js');
-const AppRoutes = require('./src/routers/index.routes.js');
+const { registrarRotas } = require('./src/routers/index.routes');
 const { tratarErros, tratarRotaInexistente } = require('./src/middleware/tratarErros.middleware');
 
 app.use(express.json());
 
 async function main() {
-  AppRoutes(app);
+  registrarRotas(app);
   app.use(tratarRotaInexistente);
   app.use(tratarErros);
   await connectdb();
