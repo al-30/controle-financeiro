@@ -1,4 +1,4 @@
-import { AppError } from '../../errors/appErrors';
+import { AppError } from '../../errors/AppError';
 import type { Despesa, NovaDespesa } from '../../types/despesa';
 import { calcularDataFutura } from '../../util/calcularDataFutura';
 import { criarData } from '../../util/criarData';

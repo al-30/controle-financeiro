@@ -1,8 +1,9 @@
 const despesasControllers = require('../controllers/despesasController.js');
-const validarBodyMiddleware = require('../middleware/validarBody.middlewares.js');
+const { validarBody } = require('../middleware/validarBody.middleware');
+const { validarNovaDespesa } = require('../validators/novaDespesa.validator');
 const despesa = require('express').Router();
 
-despesa.post('/', validarBodyMiddleware, despesasControllers.create);
+despesa.post('/', validarBody(validarNovaDespesa), despesasControllers.create);
 despesa.get('/', despesasControllers.getDespesas);
 despesa.delete('/', despesasControllers.deleteAll);
 
