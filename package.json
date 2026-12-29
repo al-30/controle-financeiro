@@ -1,8 +1,11 @@
 {
   "name": "controle-financeiro",
   "version": "1.0.0",
-  "description": "Api para acompanhamento de depesas e receitas",
+  "description": "API REST para cadastro e consulta de despesas, com geração de parcelas",
   "main": "dist/index.js",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "test": "vitest run",
     "start": "node dist/index.js",
