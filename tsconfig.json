@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    // Saida e ambiente
     "target": "es2024",
     "lib": ["es2024"],
     "module": "nodenext",
@@ -9,7 +8,6 @@
     "outDir": "dist",
     "sourceMap": true,
 
-    // Tipagem forte
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
@@ -19,7 +17,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
 
-    // Temporario: permite JavaScript durante a migracao
     "allowJs": true,
     "checkJs": false,
 
