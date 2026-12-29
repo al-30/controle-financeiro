@@ -1,11 +1,11 @@
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('node:crypto');
 const criaData = require('../../util/criaData');
 const calculaDataFutura = require('../../util/calculaDataFutura');
 const arraySituacaoParcela = require('./arraySituacaoParcela.service');
 
 function criaParcelas(body, idComum) {
   if (idComum === '') {
-    idComum = uuidv4();
+    idComum = randomUUID();
   }
   const todasParcelas = [];
   const { vencimento, atrasada, finalizada, pendente, parcelas, situacao } = body;
