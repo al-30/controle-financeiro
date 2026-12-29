@@ -2,13 +2,13 @@
   "name": "controle-financeiro",
   "version": "1.0.0",
   "description": "Api para acompanhamento de depesas e receitas",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
     "test": "vitest run",
     "start": "node dist/index.js",
-    "dev": "tsx watch index.js",
-    "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "dev": "tsx watch index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc"
   },
   "keywords": [],
   "author": "",

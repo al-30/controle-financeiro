@@ -1,12 +1,13 @@
-require('dotenv').config();
-const connectDB = require('../src/db/connectDB');
-const { buscarDespesas } = require('../src/services/despesas/buscarDespesas.service');
-const { cadastrarDespesa } = require('../src/services/despesas/cadastrarDespesa.service');
-const { removerTodasDespesas } = require('../src/services/despesas/removerTodasDespesas.service');
-const { default: mongoose } = require('mongoose');
-const { criarParametrosBusca } = require('../src/util/criarParametrosBusca');
+import mongoose from 'mongoose';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { buscarDespesas } from '../src/services/despesas/buscarDespesas.service';
+import { cadastrarDespesa } from '../src/services/despesas/cadastrarDespesa.service';
+import { removerTodasDespesas } from '../src/services/despesas/removerTodasDespesas.service';
+import type { NovaDespesa } from '../src/types/despesa';
+import { criarParametrosBusca } from '../src/util/criarParametrosBusca';
+import { conectarBancoTeste } from './helpers/conectarBancoTeste';
 
-const item1 = {
+const item1: NovaDespesa = {
   nomeProduto: 'Celular',
   categoria: 'eletronicos',
   valor: 200,
@@ -16,7 +17,7 @@ const item1 = {
   descricao: 'teste de parcelamento',
   situacao: 'Pendente',
 };
-const item2 = {
+const item2: NovaDespesa = {
   nomeProduto: 'Ração',
   categoria: 'Pet',
   valor: 200,
@@ -26,7 +27,7 @@ const item2 = {
   descricao: 'teste de parcelamento',
   situacao: 'Pendente',
 };
-const item3 = {
+const item3: NovaDespesa = {
   nomeProduto: 'Combustivel',
   categoria: 'Petroleo',
   valor: 200,
@@ -39,7 +40,7 @@ const item3 = {
 
 describe('Verifica a ordenacao do vencimento', () => {
   beforeAll(async () => {
-    await connectDB();
+    await conectarBancoTeste();
     await cadastrarDespesa(item1);
     await cadastrarDespesa(item2);
     await cadastrarDespesa(item3);
@@ -58,7 +59,7 @@ describe('Verifica a ordenacao do vencimento', () => {
 
 describe('filtra despesas por responsaveis', () => {
   beforeAll(async () => {
-    await connectDB();
+    await conectarBancoTeste();
     await cadastrarDespesa(item1);
     await cadastrarDespesa(item2);
     await cadastrarDespesa(item3);
@@ -86,7 +87,7 @@ describe('filtra despesas por responsaveis', () => {
 
 describe('filtra despesas por Vencimento', () => {
   beforeAll(async () => {
-    await connectDB();
+    await conectarBancoTeste();
     await cadastrarDespesa(item1);
     await cadastrarDespesa(item2);
     await cadastrarDespesa(item3);
@@ -96,7 +97,7 @@ describe('filtra despesas por Vencimento', () => {
     await mongoose.disconnect();
   });
   test('busca por vencimento maior ou igual a 03/01/2023', async () => {
-    const parametros = criarParametrosBusca({ datainicio: '2023-01-03' });
+    const parametros = criarParametrosBusca({ dataInicio: '2023-01-03' });
     const response = await buscarDespesas(parametros);
 
     expect(response.length).toBeGreaterThan(0);
@@ -104,7 +105,7 @@ describe('filtra despesas por Vencimento', () => {
   });
 
   test('busca por vencimento maior ou igual a 03/01/2023 e menor ou igual a 03/01/2024', async () => {
-    const parametros = criarParametrosBusca({ datainicio: '2023-01-03', dataFim: '2024-01-03' });
+    const parametros = criarParametrosBusca({ dataInicio: '2023-01-03', dataFim: '2024-01-03' });
     const response = await buscarDespesas(parametros);
 
     expect(response.length).toBeGreaterThan(0);
@@ -114,12 +115,12 @@ describe('filtra despesas por Vencimento', () => {
 
 describe('Filtra despesas por situacao', () => {
   beforeAll(async () => {
-    await connectDB();
+    await conectarBancoTeste();
     await cadastrarDespesa(item1);
     await cadastrarDespesa(item2);
   });
   afterAll(async () => {
-    await removerTodasDespesas({});
+    await removerTodasDespesas();
     await mongoose.disconnect();
   });
   test('Filtra desepesa por situacao pendente', async () => {
@@ -134,13 +135,13 @@ describe('Filtra despesas por situacao', () => {
     const response = await buscarDespesas(parametros);
 
     expect(response.length).toBeGreaterThan(0);
-    expect(response.every((item) => item.situacao === 'Atrasada' || item.situacao === 'Pendente'));
+    expect(response.every((item) => item.situacao === 'Atrasada' || item.situacao === 'Pendente')).toBe(true);
   });
 });
 
 describe('filtra despesas por idComumParcelas', () => {
   beforeAll(async () => {
-    await connectDB();
+    await conectarBancoTeste();
     await cadastrarDespesa(item1, '1');
     await cadastrarDespesa(item2, '2');
     await cadastrarDespesa(item3, '3');
@@ -166,7 +167,7 @@ describe('filtra despesas por idComumParcelas', () => {
 
 describe('filtra despesas por categoria', () => {
   beforeAll(async () => {
-    await connectDB();
+    await conectarBancoTeste();
     await cadastrarDespesa(item1);
     await cadastrarDespesa(item2);
     await cadastrarDespesa(item3);

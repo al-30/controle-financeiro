@@ -5,8 +5,7 @@
     "module": "nodenext",
     "types": ["node"],
     "rootDir": ".",
-    "outDir": "dist",
-    "sourceMap": true,
+    "noEmit": true,
 
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -17,10 +16,7 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
 
-    "allowJs": true,
-    "checkJs": false,
-
     "skipLibCheck": true
   },
-  "include": ["index.*", "src/**/*"]
+  "include": ["index.ts", "vitest.config.ts", "src", "test"]
 }

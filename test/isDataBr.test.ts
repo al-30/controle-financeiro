@@ -1,4 +1,5 @@
-const { isDataBr } = require('../src/util/isDataBr');
+import { describe, expect, test } from 'vitest';
+import { isDataBr } from '../src/util/isDataBr';
 
 describe('Verifica se dia,mes e ano são validos', () => {
   test('Data valida', () => {

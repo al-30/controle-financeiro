@@ -1,4 +1,5 @@
-const { criarParametrosBusca } = require('../src/util/criarParametrosBusca');
+import { describe, expect, test } from 'vitest';
+import { criarParametrosBusca } from '../src/util/criarParametrosBusca';
 
 describe('teste para a funcao parametrosBusca', () => {
   test('Busca despesas Atradas ou Pendentes, datas definidas', () => {

@@ -1,22 +1,23 @@
-require('dotenv').config();
-const { default: mongoose } = require('mongoose');
-const main = require('../src/db/connectDB.js');
-const { DespesaModel } = require('../src/model/despesa.model');
-const { cadastrarDespesa } = require('../src/services/despesas/cadastrarDespesa.service.js');
-const deletaPorParcialIdComum = require('../src/services/despesas/deletaPorParcialIdComum.service.js');
+import mongoose from 'mongoose';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { DespesaModel } from '../src/model/despesa.model';
+import { cadastrarDespesa } from '../src/services/despesas/cadastrarDespesa.service';
+import type { NovaDespesa } from '../src/types/despesa';
+import { conectarBancoTeste } from './helpers/conectarBancoTeste';
+import { removerPorIdComum } from './helpers/removerPorIdComum';
 
 describe('Crud', () => {
   beforeAll(async () => {
-    await main();
-    await deletaPorParcialIdComum('test');
+    await conectarBancoTeste();
+    await removerPorIdComum('test');
   });
   afterAll(async () => {
-    await deletaPorParcialIdComum('test');
+    await removerPorIdComum('test');
     await mongoose.disconnect();
   });
 
   test('Criar despesa Situacao:Pendente', async () => {
-    const despesa = {
+    const despesa: NovaDespesa = {
       nomeProduto: 'Notebook',
       categoria: 'eletronicos',
       valor: 90,
@@ -30,7 +31,7 @@ describe('Crud', () => {
     expect(resp).toBe('Cadastro realizado com sucesso');
   });
   test('Criar despesa Finalizada', async () => {
-    const despesa = {
+    const despesa: NovaDespesa = {
       nomeProduto: 'Notebook',
       categoria: 'eletronicos',
       valor: 90,
@@ -45,7 +46,7 @@ describe('Crud', () => {
   });
 
   test('Criar uma despesa com parcelas contendo as situacoes: Atrasada, Finalizada, Pendente', async () => {
-    const despesa = {
+    const despesa: NovaDespesa = {
       nomeProduto: 'Notebook teste',
       categoria: 'eletronicos',
       valor: 90,
@@ -58,7 +59,7 @@ describe('Crud', () => {
       finalizada: 2,
       situacao: 'Finalizada',
     };
-    const resp = await cadastrarDespesa(despesa, 'test01');
+    await cadastrarDespesa(despesa, 'test01');
     const atrasada = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Atrasada', idComumParcelas: 'test01' });
     const finalizada = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Finalizada', idComumParcelas: 'test01' });
     const pendente = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Pendente', idComumParcelas: 'test01' });

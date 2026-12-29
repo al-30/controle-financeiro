@@ -1,11 +1,23 @@
-const express = require('express');
-const { default: mongoose } = require('mongoose');
-const connectDB = require('../src/db/connectDB');
-const { tratarErros } = require('../src/middleware/tratarErros.middleware');
-const { DespesaModel } = require('../src/model/despesa.model');
-const { registrarRotas } = require('../src/routers/index.routes');
+import mongoose from 'mongoose';
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
+import { criarApp } from '../src/app';
+import type { ErroCampo } from '../src/errors/AppError';
+import { DespesaModel } from '../src/model/despesa.model';
+import type { NovaDespesa } from '../src/types/despesa';
+import { conectarBancoTeste } from './helpers/conectarBancoTeste';
+import { iniciarServidor, type ServidorTeste } from './helpers/iniciarServidor';
 
-const despesa = {
+interface DespesaResposta {
+  _id: string;
+  vencimento: string;
+}
+
+interface Resposta<T> {
+  status: number;
+  body: T;
+}
+
+const despesa: NovaDespesa = {
   nomeProduto: 'Mouse',
   categoria: 'eletronicos',
   valor: 50,
@@ -17,19 +29,13 @@ const despesa = {
 };
 
 describe('Rotas de despesa', () => {
-  let servidor;
-  let url;
+  let servidor: ServidorTeste;
+  let url: string;
 
   beforeAll(async () => {
-    await connectDB();
-    const app = express();
-    app.use(express.json());
-    registrarRotas(app);
-    app.use(tratarErros);
-    await new Promise((resolve) => {
-      servidor = app.listen(0, '127.0.0.1', resolve);
-    });
-    url = `http://127.0.0.1:${servidor.address().port}/despesa`;
+    await conectarBancoTeste();
+    servidor = await iniciarServidor(criarApp());
+    url = `${servidor.url}/despesa`;
   });
 
   beforeEach(async () => {
@@ -42,18 +48,18 @@ describe('Rotas de despesa', () => {
   });
 
   afterAll(async () => {
-    await new Promise((resolve) => servidor.close(resolve));
+    await servidor.fechar();
     await DespesaModel.deleteMany({});
     await mongoose.disconnect();
   });
 
-  async function buscar(caminho = '') {
+  async function buscar<T>(caminho = ''): Promise<Resposta<T>> {
     const resposta = await fetch(`${url}${caminho}`);
-    return { status: resposta.status, body: await resposta.json() };
+    return { status: resposta.status, body: (await resposta.json()) as T };
   }
 
   test('lista todas as parcelas sem filtros', async () => {
-    const { status, body } = await buscar();
+    const { status, body } = await buscar<DespesaResposta[]>();
     expect(status).toBe(200);
     expect(body.map(({ vencimento }) => vencimento.slice(0, 10))).toEqual(['2024-01-31', '2024-02-29', '2024-03-31']);
   });
@@ -67,7 +73,7 @@ describe('Rotas de despesa', () => {
     ['?responsavel=Outro', 0],
     ['?categoria=eletronicos&situacao=Pendente', 2],
   ])('filtra pela URL com %s', async (filtro, quantidade) => {
-    const { status, body } = await buscar(filtro);
+    const { status, body } = await buscar<DespesaResposta[]>(filtro);
     expect(status).toBe(200);
     expect(body.length).toBe(quantidade);
   });
@@ -79,14 +85,14 @@ describe('Rotas de despesa', () => {
     ['?dataFim=2024-02-31', 'dataFim'],
     ['?datainicio=2024-01-01', 'datainicio'],
   ])('recusa o filtro %s', async (filtro, campo) => {
-    const { status, body } = await buscar(filtro);
+    const { status, body } = await buscar<{ erros: ErroCampo[] }>(filtro);
     expect(status).toBe(400);
     expect(body.erros).toEqual([{ campo, mensagem: expect.any(String) }]);
   });
 
   test('busca uma despesa por id', async () => {
-    const { body: despesas } = await buscar();
-    expect(await buscar(`/${despesas[1]._id}`)).toEqual({ status: 200, body: despesas[1] });
+    const { body: despesas } = await buscar<DespesaResposta[]>();
+    expect(await buscar(`/${despesas[1]?._id}`)).toEqual({ status: 200, body: despesas[1] });
   });
 
   test('responde 404 quando o id nao existe', async () => {

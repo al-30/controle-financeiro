@@ -1,4 +1,5 @@
-const { criarData } = require('../src/util/criarData');
+import { describe, expect, test } from 'vitest';
+import { criarData } from '../src/util/criarData';
 
 describe('Criacao de data', () => {
   test('Cria data', () => {

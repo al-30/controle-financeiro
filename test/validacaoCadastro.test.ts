@@ -1,9 +1,13 @@
-const express = require('express');
-const { tratarErros, tratarRotaInexistente } = require('../src/middleware/tratarErros.middleware');
-const { validarBody } = require('../src/middleware/validarBody.middleware');
-const { validarNovaDespesa } = require('../src/validators/novaDespesa.validator');
+import express from 'express';
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest';
+import type { ErroCampo } from '../src/errors/AppError';
+import { tratarErros, tratarRotaInexistente } from '../src/middleware/tratarErros.middleware';
+import { validarBody } from '../src/middleware/validarBody.middleware';
+import type { NovaDespesa } from '../src/types/despesa';
+import { validarNovaDespesa } from '../src/validators/novaDespesa.validator';
+import { iniciarServidor, type ServidorTeste } from './helpers/iniciarServidor';
 
-const despesa = {
+const despesa: NovaDespesa = {
   nomeProduto: 'Mouse',
   categoria: 'eletronicos',
   valor: 50,
@@ -13,8 +17,8 @@ const despesa = {
 };
 
 describe('Validacao do cadastro de despesa', () => {
-  let servidor;
-  let url;
+  let servidor: ServidorTeste;
+  let url: string;
 
   beforeAll(async () => {
     const app = express();
@@ -25,21 +29,19 @@ describe('Validacao do cadastro de despesa', () => {
     });
     app.use(tratarRotaInexistente);
     app.use(tratarErros);
-    await new Promise((resolve) => {
-      servidor = app.listen(0, '127.0.0.1', resolve);
-    });
-    url = `http://127.0.0.1:${servidor.address().port}`;
+    servidor = await iniciarServidor(app);
+    url = servidor.url;
   });
 
-  afterAll(() => new Promise((resolve) => servidor.close(resolve)));
+  afterAll(() => servidor.fechar());
 
-  async function enviar(body) {
+  async function enviar(body: unknown): Promise<{ status: number; body: { erros: ErroCampo[] } }> {
     const resposta = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: typeof body === 'string' ? body : JSON.stringify(body),
     });
-    return { status: resposta.status, body: await resposta.json() };
+    return { status: resposta.status, body: (await resposta.json()) as { erros: ErroCampo[] } };
   }
 
   test('aceita uma despesa valida e descarta campos desconhecidos', async () => {

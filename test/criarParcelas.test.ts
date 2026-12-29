@@ -1,8 +1,10 @@
-const { criarParcelas } = require('../src/services/despesas/criarParcelas.service');
+import { describe, expect, test } from 'vitest';
+import { criarParcelas } from '../src/services/despesas/criarParcelas.service';
+import type { NovaDespesa } from '../src/types/despesa';
 
 describe('Criando parcelas de uma despesa', () => {
   test('cria 5 parcelas da mesma compra', () => {
-    const despesa = {
+    const despesa: NovaDespesa = {
       nomeProduto: 'Notebook',
       categoria: 'eletronicos',
       valor: 90,
@@ -12,12 +14,12 @@ describe('Criando parcelas de uma despesa', () => {
       descricao: 'Novo notebook, parcelado em infinitas vezes',
       situacao: 'Pendente',
     };
-    const parcelas = criarParcelas(despesa, 1);
+    const parcelas = criarParcelas(despesa, '1');
     expect(parcelas.length).toBe(5);
   });
 
   test('cria 1 parcela pendente quando parcelas e situacao nao sao informadas', () => {
-    const despesa = {
+    const despesa: NovaDespesa = {
       nomeProduto: 'Mouse',
       categoria: 'eletronicos',
       valor: 50,

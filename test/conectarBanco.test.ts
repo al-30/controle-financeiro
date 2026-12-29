@@ -1,11 +1,10 @@
-const { default: mongoose } = require('mongoose');
-const main = require('../src/db/connectDB.js');
-
-require('dotenv').config();
+import mongoose from 'mongoose';
+import { afterAll, describe, expect, test } from 'vitest';
+import { conectarBancoTeste } from './helpers/conectarBancoTeste';
 
 describe('Teste de conexao com o banco', () => {
   test('Conexao com DB', async () => {
-    await main();
+    await conectarBancoTeste();
     expect(mongoose.connection.readyState).toEqual(1);
   });
 

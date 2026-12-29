@@ -1,15 +1,15 @@
-require('dotenv').config();
-
-const { default: mongoose } = require('mongoose');
-const main = require('../src/db/connectDB.js');
-const { DespesaModel } = require('../src/model/despesa.model');
-const { cadastrarDespesa } = require('../src/services/despesas/cadastrarDespesa.service.js');
-const { buscarDespesas } = require('../src/services/despesas/buscarDespesas.service.js');
+import mongoose from 'mongoose';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { DespesaModel } from '../src/model/despesa.model';
+import { buscarDespesas } from '../src/services/despesas/buscarDespesas.service';
+import { cadastrarDespesa } from '../src/services/despesas/cadastrarDespesa.service';
+import type { NovaDespesa } from '../src/types/despesa';
+import { conectarBancoTeste } from './helpers/conectarBancoTeste';
 
 describe('Cria e deleta despesas', () => {
   const idComum = 'test08';
   beforeAll(async () => {
-    await main();
+    await conectarBancoTeste();
   });
 
   afterAll(async () => {
@@ -21,14 +21,13 @@ describe('Cria e deleta despesas', () => {
     expect(resp.length).toBeLessThanOrEqual(0);
   });
   test('Criar despesa Pendentes', async () => {
-    const despesa = {
+    const despesa: NovaDespesa = {
       nomeProduto: 'Notebook',
       categoria: 'eletronicos',
       valor: 90,
       parcelas: 5,
       responsavel: 'Alfredo',
       vencimento: '25/02/2024',
-      idComumParcelas: idComum,
       descricao: 'Novo notebook, parcelado em infinitas vezes',
       situacao: 'Pendente',
     };
