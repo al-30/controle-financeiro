@@ -58,6 +58,16 @@ describe('Rotas de despesa', () => {
     return { status: resposta.status, body: (await resposta.json()) as T };
   }
 
+  test('responde em JSON ao cadastrar', async () => {
+    const resposta = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(despesa),
+    });
+    expect(resposta.status).toBe(201);
+    expect(await resposta.json()).toEqual({ message: 'Cadastro realizado com sucesso' });
+  });
+
   test('lista todas as parcelas sem filtros', async () => {
     const { status, body } = await buscar<DespesaResposta[]>();
     expect(status).toBe(200);
@@ -106,6 +116,7 @@ describe('Rotas de despesa', () => {
   test('deleta todas as despesas', async () => {
     const resposta = await fetch(url, { method: 'DELETE' });
     expect(resposta.status).toBe(200);
+    expect(await resposta.json()).toEqual({ message: 'Despesas deletadas com sucesso' });
     expect((await buscar()).body).toEqual([]);
   });
 
@@ -116,7 +127,7 @@ describe('Rotas de despesa', () => {
     const resposta = await fetch(`${url}/${id}`, { method: 'DELETE' });
 
     expect(resposta.status).toBe(200);
-    expect(await resposta.text()).toBe('Despesa deletada com sucesso');
+    expect(await resposta.json()).toEqual({ message: 'Despesa deletada com sucesso' });
 
     const { body: restantes } = await buscar<DespesaResposta[]>();
     expect(restantes).toEqual([despesas[0], despesas[2]]);
