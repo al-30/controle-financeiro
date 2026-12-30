@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { buscarDespesas } from '../src/services/despesas/buscarDespesas.service';
 import { cadastrarDespesa } from '../src/services/despesas/cadastrarDespesa.service';
-import { removerTodasDespesas } from '../src/services/despesas/removerTodasDespesas.service';
+import { deletarTodasDespesas } from '../src/services/despesas/deletarTodasDespesas.service';
 import type { NovaDespesa } from '../src/types/despesa';
 import { criarParametrosBusca } from '../src/util/criarParametrosBusca';
 import { conectarBancoTeste } from './helpers/conectarBancoTeste';
@@ -46,7 +46,7 @@ describe('Verifica a ordenacao do vencimento', () => {
     await cadastrarDespesa(item3);
   });
   afterAll(async () => {
-    await removerTodasDespesas();
+    await deletarTodasDespesas();
     await mongoose.disconnect();
   });
   test('Verifica se esta ordenado a partir de vencimento', async () => {
@@ -65,7 +65,7 @@ describe('filtra despesas por responsaveis', () => {
     await cadastrarDespesa(item3);
   });
   afterAll(async () => {
-    await removerTodasDespesas();
+    await deletarTodasDespesas();
     await mongoose.disconnect();
   });
 
@@ -93,7 +93,7 @@ describe('filtra despesas por Vencimento', () => {
     await cadastrarDespesa(item3);
   });
   afterAll(async () => {
-    await removerTodasDespesas();
+    await deletarTodasDespesas();
     await mongoose.disconnect();
   });
   test('busca por vencimento maior ou igual a 03/01/2023', async () => {
@@ -120,7 +120,7 @@ describe('Filtra despesas por situacao', () => {
     await cadastrarDespesa(item2);
   });
   afterAll(async () => {
-    await removerTodasDespesas();
+    await deletarTodasDespesas();
     await mongoose.disconnect();
   });
   test('Filtra desepesa por situacao pendente', async () => {
@@ -147,7 +147,7 @@ describe('filtra despesas por idComumParcelas', () => {
     await cadastrarDespesa(item3, '3');
   });
   afterAll(async () => {
-    await removerTodasDespesas();
+    await deletarTodasDespesas();
     await mongoose.disconnect();
   });
   test('Filtra despesas por idComumParcelas igual a "1"', async () => {
@@ -173,7 +173,7 @@ describe('filtra despesas por categoria', () => {
     await cadastrarDespesa(item3);
   });
   afterAll(async () => {
-    await removerTodasDespesas();
+    await deletarTodasDespesas();
     await mongoose.disconnect();
   });
   test('Filtra despesas por categoria igual a eletronicos', async () => {

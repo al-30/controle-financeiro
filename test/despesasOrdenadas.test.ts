@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { buscarDespesas } from '../src/services/despesas/buscarDespesas.service';
 import { cadastrarDespesa } from '../src/services/despesas/cadastrarDespesa.service';
-import { removerTodasDespesas } from '../src/services/despesas/removerTodasDespesas.service';
+import { deletarTodasDespesas } from '../src/services/despesas/deletarTodasDespesas.service';
 import type { NovaDespesa } from '../src/types/despesa';
 import { conectarBancoTeste } from './helpers/conectarBancoTeste';
 
@@ -33,9 +33,10 @@ describe('verifica se das despesas estao chegando ordenadas ', () => {
     await cadastrarDespesa(item2, '10');
   });
   afterAll(async () => {
-    await removerTodasDespesas();
+    await deletarTodasDespesas();
     await mongoose.disconnect();
   });
+  
   test('Ordenadas por vencimento', async () => {
     const response = await buscarDespesas({ situacao: { $in: ['Pendente'] } });
     const ordenadoPeloDB = response.map((item) => item.vencimento);

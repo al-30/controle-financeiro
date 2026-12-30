@@ -4,11 +4,12 @@ import { AppError } from '../errors/AppError';
 import { buscarDespesaPorId } from '../services/despesas/buscarDespesaPorId.service';
 import { buscarDespesas } from '../services/despesas/buscarDespesas.service';
 import { cadastrarDespesa } from '../services/despesas/cadastrarDespesa.service';
-import { removerTodasDespesas } from '../services/despesas/removerTodasDespesas.service';
+import { deletarTodasDespesas } from '../services/despesas/deletarTodasDespesas.service';
 import type { Despesa, NovaDespesa } from '../types/despesa';
 import { criarParametrosBusca } from '../util/criarParametrosBusca';
 import { validarFiltrosDespesa } from '../validators/filtrosDespesa.validator';
 import { validarDados } from '../validators/validarDados';
+import { deletarDespesaPorId } from '../services/despesas/deletarDespesaPorId.service';
 
 type SemParametros = Record<string, never>;
 
@@ -36,7 +37,19 @@ export const buscarPorId: RequestHandler<{ id: string }, Despesa> = async (req, 
   res.status(200).json(despesa);
 };
 
-export const removerTodas: RequestHandler<SemParametros, string> = async (_req, res) => {
-  await removerTodasDespesas();
+export const deletarTodas: RequestHandler<SemParametros, string> = async (_req, res) => {
+  await deletarTodasDespesas();
   res.status(200).send('Arquivos deletados com sucesso');
 };
+
+export const deletarPorId: RequestHandler<{ id: string }, string> = async (req, res) => {
+  const { id } = req.params;
+  if (!isObjectIdOrHexString(id)) throw new AppError(400, 'Id inválido.');
+
+  const despesa = await deletarDespesaPorId(id);
+  if (!despesa) throw new AppError(404, 'Despesa não encontrada.');
+
+  res.status(200).send('Despesa deletada com sucesso');
+
+  
+}

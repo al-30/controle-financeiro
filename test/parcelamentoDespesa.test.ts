@@ -4,15 +4,15 @@ import { DespesaModel } from '../src/model/despesa.model';
 import { cadastrarDespesa } from '../src/services/despesas/cadastrarDespesa.service';
 import type { NovaDespesa } from '../src/types/despesa';
 import { conectarBancoTeste } from './helpers/conectarBancoTeste';
-import { removerPorIdComum } from './helpers/removerPorIdComum';
+import { deletarPorIdComum } from './helpers/deletarPorIdComum';
 
 describe('Crud', () => {
   beforeAll(async () => {
     await conectarBancoTeste();
-    await removerPorIdComum('test');
+    await deletarPorIdComum('test');
   });
   afterAll(async () => {
-    await removerPorIdComum('test');
+    await deletarPorIdComum('test');
     await mongoose.disconnect();
   });
 

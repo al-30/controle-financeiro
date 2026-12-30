@@ -54,7 +54,8 @@ Os testes precisam do MongoDB no ar e usam um banco separado, `controle-financei
 | `POST`   | `/despesa`     | Cadastra uma despesa e suas parcelas          |
 | `GET`    | `/despesa`     | Lista as despesas por vencimento, com filtros |
 | `GET`    | `/despesa/:id` | Busca uma despesa                             |
-| `DELETE` | `/despesa`     | Remove **todas** as despesas                  |
+| `DELETE` | `/despesa`     | Deleta **todas** as despesas                  |
+| `DELETE` | `/despesa/:id` | Deleta uma despesa                            |
 
 ### Cadastrar uma despesa
 

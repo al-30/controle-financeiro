@@ -103,9 +103,38 @@ describe('Rotas de despesa', () => {
     expect(await buscar('/abc')).toEqual({ status: 400, body: { message: 'Id inválido.' } });
   });
 
-  test('remove todas as despesas', async () => {
+  test('deleta todas as despesas', async () => {
     const resposta = await fetch(url, { method: 'DELETE' });
     expect(resposta.status).toBe(200);
     expect((await buscar()).body).toEqual([]);
+  });
+
+  test('deleta uma despesa por id e mantem as outras', async () => {
+    const { body: despesas } = await buscar<DespesaResposta[]>();
+    const id = despesas[1]?._id;
+
+    const resposta = await fetch(`${url}/${id}`, { method: 'DELETE' });
+
+    expect(resposta.status).toBe(200);
+    expect(await resposta.text()).toBe('Despesa deletada com sucesso');
+
+    const { body: restantes } = await buscar<DespesaResposta[]>();
+    expect(restantes).toEqual([despesas[0], despesas[2]]);
+  });
+
+  test('responde 404 ao deletar um id que nao existe', async () => {
+    const resposta = await fetch(`${url}/000000000000000000000000`, { method: 'DELETE' });
+
+    expect(resposta.status).toBe(404);
+    expect(await resposta.json()).toEqual({ message: 'Despesa não encontrada.' });
+
+    expect((await buscar<DespesaResposta[]>()).body).toHaveLength(3);
+  });
+
+  test('responde 400 ao deletar um id invalido', async () => {
+    const resposta = await fetch(`${url}/abc`, { method: 'DELETE' });
+
+    expect(resposta.status).toBe(400);
+    expect(await resposta.json()).toEqual({ message: 'Id inválido.' });
   });
 });
