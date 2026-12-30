@@ -1,5 +1,11 @@
 import { Router } from 'express';
-import { buscarPorId, cadastrar, deletarPorId, listar, deletarTodas } from '../controllers/despesa.controller';
+import {
+  buscarPorId,
+  cadastrar,
+  deletarPorId,
+  listar,
+  deletarTodas,
+} from '../controllers/despesa.controller';
 import { validarBody } from '../middleware/validarBody.middleware';
 import { validarNovaDespesa } from '../validators/novaDespesa.validator';
 

@@ -68,7 +68,9 @@ describe('Validacao do cadastro de despesa', () => {
 
   test('informa todos os campos obrigatorios de uma vez', async () => {
     const resposta = await enviar({});
-    expect(resposta.body.erros.map(({ campo }) => campo).sort()).toEqual(Object.keys(despesa).sort());
+    expect(resposta.body.erros.map(({ campo }) => campo).sort()).toEqual(
+      Object.keys(despesa).sort(),
+    );
   });
 
   test('responde em JSON quando o corpo nao e um JSON valido', async () => {

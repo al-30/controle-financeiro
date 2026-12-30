@@ -29,7 +29,13 @@ describe('Criando parcelas de uma despesa', () => {
     };
     const parcelas = criarParcelas(despesa, 'teste');
     expect(parcelas).toEqual([
-      { ...despesa, parcelas: 1, vencimento: new Date('2024-02-25'), situacao: 'Pendente', idComumParcelas: 'teste' },
+      {
+        ...despesa,
+        parcelas: 1,
+        vencimento: new Date('2024-02-25'),
+        situacao: 'Pendente',
+        idComumParcelas: 'teste',
+      },
     ]);
   });
 });

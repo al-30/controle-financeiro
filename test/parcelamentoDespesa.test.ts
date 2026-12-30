@@ -60,9 +60,21 @@ describe('Crud', () => {
       situacao: 'Finalizada',
     };
     await cadastrarDespesa(despesa, 'test01');
-    const atrasada = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Atrasada', idComumParcelas: 'test01' });
-    const finalizada = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Finalizada', idComumParcelas: 'test01' });
-    const pendente = await DespesaModel.find({ nomeProduto: 'Notebook teste', situacao: 'Pendente', idComumParcelas: 'test01' });
+    const atrasada = await DespesaModel.find({
+      nomeProduto: 'Notebook teste',
+      situacao: 'Atrasada',
+      idComumParcelas: 'test01',
+    });
+    const finalizada = await DespesaModel.find({
+      nomeProduto: 'Notebook teste',
+      situacao: 'Finalizada',
+      idComumParcelas: 'test01',
+    });
+    const pendente = await DespesaModel.find({
+      nomeProduto: 'Notebook teste',
+      situacao: 'Pendente',
+      idComumParcelas: 'test01',
+    });
 
     expect(atrasada.length).toBe(1);
     expect(finalizada.length).toBe(2);

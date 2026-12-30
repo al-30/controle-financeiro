@@ -16,7 +16,7 @@ describe('Cria e deleta despesas', () => {
     await DespesaModel.deleteMany({ idComumParcelas: idComum });
     await mongoose.disconnect();
   });
-  
+
   test('Listar parcela com idComum: test08', async () => {
     const resp = await DespesaModel.find({ idComumParcelas: idComum });
     expect(resp.length).toBeLessThanOrEqual(0);

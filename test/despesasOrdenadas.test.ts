@@ -36,11 +36,13 @@ describe('verifica se das despesas estao chegando ordenadas ', () => {
     await deletarTodasDespesas();
     await mongoose.disconnect();
   });
-  
+
   test('Ordenadas por vencimento', async () => {
     const response = await buscarDespesas({ situacao: { $in: ['Pendente'] } });
     const ordenadoPeloDB = response.map((item) => item.vencimento);
-    const exemploOrdenado = response.map((item) => item.vencimento).sort((a, b) => a.getTime() - b.getTime());
+    const exemploOrdenado = response
+      .map((item) => item.vencimento)
+      .sort((a, b) => a.getTime() - b.getTime());
     expect(ordenadoPeloDB).toEqual(exemploOrdenado);
   });
 });

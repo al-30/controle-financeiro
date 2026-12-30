@@ -81,7 +81,9 @@ describe('filtra despesas por responsaveis', () => {
     const response = await buscarDespesas(parametros);
 
     expect(response.length).toBeGreaterThan(0);
-    expect(response.every((item) => item.responsavel === 'Alfredo' || item.responsavel === 'Nala')).toBe(true);
+    expect(
+      response.every((item) => item.responsavel === 'Alfredo' || item.responsavel === 'Nala'),
+    ).toBe(true);
   });
 });
 
@@ -101,7 +103,9 @@ describe('filtra despesas por Vencimento', () => {
     const response = await buscarDespesas(parametros);
 
     expect(response.length).toBeGreaterThan(0);
-    expect(response.every((item) => new Date(item.vencimento) >= new Date('2023-01-03'))).toBe(true);
+    expect(response.every((item) => new Date(item.vencimento) >= new Date('2023-01-03'))).toBe(
+      true,
+    );
   });
 
   test('busca por vencimento maior ou igual a 03/01/2023 e menor ou igual a 03/01/2024', async () => {
@@ -109,7 +113,13 @@ describe('filtra despesas por Vencimento', () => {
     const response = await buscarDespesas(parametros);
 
     expect(response.length).toBeGreaterThan(0);
-    expect(response.every((item) => new Date(item.vencimento) >= new Date('2023-01-03') && new Date(item.vencimento) <= new Date('2024-01-03'))).toBe(true);
+    expect(
+      response.every(
+        (item) =>
+          new Date(item.vencimento) >= new Date('2023-01-03') &&
+          new Date(item.vencimento) <= new Date('2024-01-03'),
+      ),
+    ).toBe(true);
   });
 });
 
@@ -135,7 +145,9 @@ describe('Filtra despesas por situacao', () => {
     const response = await buscarDespesas(parametros);
 
     expect(response.length).toBeGreaterThan(0);
-    expect(response.every((item) => item.situacao === 'Atrasada' || item.situacao === 'Pendente')).toBe(true);
+    expect(
+      response.every((item) => item.situacao === 'Atrasada' || item.situacao === 'Pendente'),
+    ).toBe(true);
   });
 });
 

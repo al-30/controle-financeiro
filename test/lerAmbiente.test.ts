@@ -3,7 +3,10 @@ import { lerAmbiente } from '../src/config/lerAmbiente';
 
 describe('Leitura das variaveis de ambiente', () => {
   test('le a porta e a url do banco', () => {
-    expect(lerAmbiente({ PORT: '4000', URL_DB: 'mongodb://banco' })).toEqual({ porta: 4000, urlBanco: 'mongodb://banco' });
+    expect(lerAmbiente({ PORT: '4000', URL_DB: 'mongodb://banco' })).toEqual({
+      porta: 4000,
+      urlBanco: 'mongodb://banco',
+    });
   });
 
   test('usa a porta 3000 quando PORT nao e informada', () => {

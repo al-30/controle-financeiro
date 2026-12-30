@@ -71,7 +71,11 @@ describe('Rotas de despesa', () => {
   test('lista todas as parcelas sem filtros', async () => {
     const { status, body } = await buscar<DespesaResposta[]>();
     expect(status).toBe(200);
-    expect(body.map(({ vencimento }) => vencimento.slice(0, 10))).toEqual(['2024-01-31', '2024-02-29', '2024-03-31']);
+    expect(body.map(({ vencimento }) => vencimento.slice(0, 10))).toEqual([
+      '2024-01-31',
+      '2024-02-29',
+      '2024-03-31',
+    ]);
   });
 
   test.each([
@@ -106,7 +110,10 @@ describe('Rotas de despesa', () => {
   });
 
   test('responde 404 quando o id nao existe', async () => {
-    expect(await buscar('/000000000000000000000000')).toEqual({ status: 404, body: { message: 'Despesa não encontrada.' } });
+    expect(await buscar('/000000000000000000000000')).toEqual({
+      status: 404,
+      body: { message: 'Despesa não encontrada.' },
+    });
   });
 
   test('responde 400 quando o id e invalido', async () => {

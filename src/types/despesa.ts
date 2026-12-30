@@ -18,8 +18,10 @@ export interface Despesa {
   idComumParcelas: string;
 }
 
-export interface NovaDespesa
-  extends Pick<Despesa, 'nomeProduto' | 'categoria' | 'valor' | 'responsavel' | 'descricao'> {
+export interface NovaDespesa extends Pick<
+  Despesa,
+  'nomeProduto' | 'categoria' | 'valor' | 'responsavel' | 'descricao'
+> {
   vencimento: DataBr;
   parcelas?: number;
   situacao?: SituacaoDespesa;
