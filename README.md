@@ -44,6 +44,7 @@ A API fica disponível em `http://localhost:3000`.
 | `npm start`         | Roda a versão gerada pelo build  |
 | `npm test`          | Roda os testes                   |
 | `npm run typecheck` | Confere os tipos                 |
+| `npm run format`    | Formata o código                 |
 
 Os testes precisam do MongoDB no ar e usam um banco separado, `controle-financeiro-test`.
 
